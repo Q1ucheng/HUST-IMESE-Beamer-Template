@@ -1,6 +1,6 @@
 # HUST IMESE Beamer Theme
 
-华中科技大学医疗装备科学与工程研究院的**个人用（非官方）**组会汇报 Beamer 模板。基于 [THU-Beamer-Theme](https://github.com/Trinkle23897/THU-Beamer-Theme) 修改，保留其4:3 画幅、顶栏和自动目录，**独立分出个人配置**。
+华中科技大学医疗装备科学与工程研究院的个人用（非官方）组会汇报 Beamer 模板。基于 [THU-Beamer-Theme](https://github.com/Trinkle23897/THU-Beamer-Theme) 修改，保留其 4:3 画幅、顶栏和自动目录，**独立分出个人配置**。
 
 仓库包含两个版本：**v1** 保留 THU 原模板的紫色标题栏和双行页脚；**v2** 改为白底紫色加粗标题，页脚合并为单行，有更大的空白空间可供正文书写。
 
