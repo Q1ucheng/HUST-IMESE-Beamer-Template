@@ -1,0 +1,23 @@
+# Local reference copy; not part of the template releases
+THU-Beamer-Theme/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.toc
+*.xdv
+*.synctex.gz
+*.synctex(busy)
+
+# OS/editor
+.DS_Store
+Thumbs.db
