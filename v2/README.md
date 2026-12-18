@@ -28,7 +28,14 @@ v2 是在 v1（[`../v1/`](../v1/)）基础上复制出来的完整可编译版�
 
 ## 配置说明
 
-编辑 [`imese-config.tex`](imese-config.tex)：
+编辑 [`imese-config.tex`](imese-config.tex)。首先可以设置画幅：
+
+```tex
+% 43 = 4:3（默认）；169 = 16:9
+\providecommand{\imeseAspectRatio}{43}
+```
+
+然后修改标题和个人信息：
 
 ```tex
 \title[Attention Is All You Need]{Attention Is All You Need}
@@ -43,6 +50,7 @@ v2 是在 v1（[`../v1/`](../v1/)）基础上复制出来的完整可编译版�
 - 页脚右侧的页码由主题自动生成，格式为“当前页 / 总页数”。
 - `\institute` 的内容只显示在首页。
 - 首页 Logo 路径和字体设置也在该文件中。
+- 默认画幅是 4:3；把 `\imeseAspectRatio` 改为 `169` 即可切换为 16:9。16:9 下首页 Logo 会自动缩小，避免封面溢出。
 
 ## 编译
 

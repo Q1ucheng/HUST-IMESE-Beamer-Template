@@ -1,6 +1,6 @@
 # v1：THU 风格版
 
-v1 直接基于 THU-Beamer-Theme 复制修改，保留原模板的紫色标题栏、双行页脚、配色、顶栏、封面样式和 4:3 比例。仓库的总览和预览见上一级 [README](../README.md)。
+v1 直接基于 THU-Beamer-Theme 复制修改，保留原模板的紫色标题栏、双行页脚、配色、顶栏、封面样式和默认的 4:3 比例（可切换为 16:9）。仓库的总览和预览见上一级 [README](../README.md)。
 
 ## 相对 THU 原模板的改动
 
@@ -44,7 +44,14 @@ latexmk -xelatex slide.tex
 
 ## 配置
 
-编辑 [`imese-config.tex`](imese-config.tex)：
+编辑 [`imese-config.tex`](imese-config.tex)。首先可以设置画幅：
+
+```tex
+% 43 = 4:3（默认）；169 = 16:9
+\providecommand{\imeseAspectRatio}{43}
+```
+
+然后修改标题和个人信息：
 
 ```tex
 \title[Attention Is All You Need]{Attention Is All You Need}
@@ -55,13 +62,13 @@ latexmk -xelatex slide.tex
 ```
 
 - `\title`、`\author`、`\institute` 的方括号内容是页脚对应位置的短文本。
-- 首页 Logo 路径为 `\imeselogo`，宽度为 `\imeselogowidth`。
+- 首页 Logo 路径为 `\imeselogo`；宽度为 `\imeselogowidth`，会随画幅自动选择（也可以在配置中自行调整分支）。
 - 数学字体修改 `\setmathfont{latinmodern-math.otf}`。
 - 中文字体修改三条 `\setCJK...font`。
 
 ## 说明
 
-- 页面保持原 THU 模板的 4:3 比例。
+- 默认画幅是原 THU 模板的 4:3；把配置中的 `\imeseAspectRatio` 改为 `169` 即可切换为 16:9。16:9 下首页 Logo 会自动缩小，避免封面溢出。
 - 结果表中 Transformer (big) 的 EN--FR 按所给论文 PDF 版本写为 41.0；后续版本为 41.8，幻灯片中已加脚注。
 - 参考文献页使用小字号以保持单页。
 - 主题的视觉设计源自 THU-Beamer-Theme，许可与致谢见仓库根目录的 [`LICENSE`](../LICENSE)。

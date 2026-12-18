@@ -4,6 +4,12 @@
 %  基于 THU-Beamer-Theme 副本修改的组会文献汇报示例
 %  个性化设置见 imese-config.tex
 % ============================================================================
+% 画幅选项必须在 \documentclass 之前读取；配置文件的其余部分在导言区读取。
+% 这里只读取配置顶部的“画幅”开关，不要在正文中改动这段结构。
+\begingroup
+  \def\imeseClassOptionsOnly{}
+  \input{imese-config.tex}
+\endgroup
 \documentclass{beamer}
 \usepackage{ctex, hyperref}
 

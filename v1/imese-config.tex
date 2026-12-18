@@ -1,8 +1,27 @@
 % !TeX root = slide.tex
 % ============================================================================
-%  个性化配置文件
-%  基于 THU-Beamer-Theme 的副本；只修改这个文件即可更换标题页信息、徽标和字体。
+%  个性化配置文件（v1）
+%  画幅、标题、作者、单位、日期、首页徽标和字体都可以在这里修改。
 % ============================================================================
+
+% ---------------------------------------------------------------------------
+%  0. 画幅
+%  ---------------------------------------------------------------------------
+% 43  = 4:3（THU 模板的原始比例，默认）
+% 169 = 16:9
+% 只改下面这一行即可；改完需要重新编译。
+\providecommand{\imeseAspectRatio}{43}
+
+% 画幅必须在 \documentclass 之前传给 Beamer。
+% slide.tex 会先读取本文件一次；此时只执行下面的分支，跳过其余设置。
+% 文档类加载后，slide.tex 会再次读取本文件，执行下面的全部个人设置。
+\ifdefined\imeseClassOptionsOnly
+  \ifnum\imeseAspectRatio=169
+    \PassOptionsToClass{aspectratio=169}{beamer}%
+  \else
+    \PassOptionsToClass{aspectratio=43}{beamer}%
+  \fi
+\else
 
 % ---------------------------------------------------------------------------
 %  1. 标题页与页脚
@@ -19,7 +38,12 @@
 %  ---------------------------------------------------------------------------
 % LaTeX 路径使用正斜杠；相对于 slide.tex 所在目录。
 \newcommand{\imeselogo}{Basic-Pics/yllogo-single.png}
-\newcommand{\imeselogowidth}{0.2\linewidth}
+% 16:9 时适当缩小首页徽标，保证封面在较矮的 16:9 页面内不溢出。
+\ifnum\imeseAspectRatio=169
+  \newcommand{\imeselogowidth}{0.125\linewidth}
+\else
+  \newcommand{\imeselogowidth}{0.2\linewidth}
+\fi
 
 % ---------------------------------------------------------------------------
 %  3. 字体
@@ -32,3 +56,5 @@
 
 % 数学公式：Latin Modern Math
 \setmathfont{latinmodern-math.otf}
+
+\fi
